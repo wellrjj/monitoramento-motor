@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoramento de Motor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div>
+      <h1>Monitoramento de Motor</h1>
+      <p class="subtitulo">Motor 01 · Temperatura em tempo real</p>
+    </div>
+    <div class="conexao">
+      <span id="conexaoPonto" class="ponto"></span>
+      <span id="conexaoTexto">Conectando...</span>
+    </div>
+  </header>
+
+  <main class="conteudo">
+
+    <div id="alerta" class="alerta oculto"></div>
+
+    <section class="cartoes">
+
+      <article class="cartao destaque" id="cartaoStatus">
+        <h2>Situação do motor</h2>
+        <p id="statusTexto" class="status">--</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Temperatura atual</h2>
+        <p class="valor"><span id="tempAtual">--</span> °C</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Temperatura ideal</h2>
+        <p class="valor"><span id="tempIdeal">--</span> °C</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Delta permitido</h2>
+        <p class="valor">± <span id="delta">--</span> °C</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Limite mínimo</h2>
+        <p class="valor"><span id="limiteMin">--</span> °C</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Limite máximo</h2>
+        <p class="valor"><span id="limiteMax">--</span> °C</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Última medição</h2>
+        <p class="valor pequeno" id="ultimaMedicao">--</p>
+      </article>
+
+    </section>
+
+    <section class="painel-grafico">
+      <h2>Histórico de temperatura</h2>
+      <div class="area-grafico">
+        <canvas id="grafico"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
